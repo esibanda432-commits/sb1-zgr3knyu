@@ -4,9 +4,8 @@ import { bookingUrl, faqs, partners, heroAvatars, testimonials, testimonialLinks
 import SectionHeading from '../components/SectionHeading';
 import NavLink from '../components/NavLink';
 import StatsBand from '../components/StatsBand';
-import Photo from '../components/Photo';
+import ServeDeck from '../components/ServeDeck';
 import HeroMotion from '../components/HeroMotion';
-import { whoWeServe } from '../data/serve';
 
 interface Props { navigate: (path: string) => void; }
 
@@ -77,19 +76,7 @@ export default function Home({ navigate }: Props) {
       <section className="section-space surface-light">
         <div className="container">
           <SectionHeading eyebrow="Industries" title="Who We Serve" body="We help businesses in these industries acquire more customers and generate new opportunities." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {whoWeServe.map(item => (
-              <article key={item.title} className="serve-card group relative overflow-hidden rounded-2xl">
-                <Photo src={item.image} alt={item.alt} className="serve-photo absolute inset-0 h-full w-full" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d]/95 via-[#0b0b0d]/40 to-transparent" />
-                <div className="relative flex h-full min-h-[360px] flex-col justify-end p-6 text-white">
-                  <span className="mb-4 h-[3px] w-10 rounded bg-[var(--accent-ink)] transition-all duration-300 group-hover:w-16" />
-                  <h3 className="text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/75">{item.blurb}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ServeDeck />
           <NavLink href="/go-to-market-systems" navigate={navigate} className="button-ghost mt-10">
             Explore our Go To Market System <ArrowRight size={16} />
           </NavLink>

@@ -46,7 +46,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: var(--accent); color: #fff; }
 
 @layer components {
-  .page-shell { min-height: 100vh; overflow: hidden; }
+  .page-shell { min-height: 100vh; overflow-x: clip; }
   .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
   .display { font-family: 'Manrope', sans-serif; letter-spacing: -.055em; line-height: 1.02; }
   .eyebrow { color: var(--accent-ink); font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
@@ -264,3 +264,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Links keep the brand blue */
 a.accent-text, button.accent-text { color: var(--link); }
+
+/* ---------- Who we serve: stacking deck ---------- */
+.deck { margin-top: 3rem; padding-bottom: 1rem; }
+.deck-card { position: sticky; top: calc(112px + var(--i) * 22px); height: 400px; margin-bottom: 28px; transform-origin: 50% 0; transform: scale(var(--s, 1)); will-change: transform; border-radius: 24px; overflow: hidden; box-shadow: 0 -8px 30px rgba(0,0,0,.18), 0 20px 50px rgba(14,19,27,.2); background: #0b0b0d; }
+.deck-card .serve-photo { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.deck-card:hover .serve-photo { transform: scale(1.05); }
+.deck-dim { position: absolute; inset: 0; background: #000; opacity: var(--d, 0); pointer-events: none; }
+@media (max-width: 640px) { .deck-card { height: 340px; top: calc(100px + var(--i) * 16px); } }
+@media (prefers-reduced-motion: reduce) { .deck-card { transform: none !important; } }
