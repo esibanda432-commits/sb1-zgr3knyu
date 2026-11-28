@@ -26,7 +26,7 @@ export default function Header({ path, navigate }: HeaderProps) {
         <nav aria-label="Main" className="hidden lg:flex items-center gap-6">
           {navItems.map(([label, href]) => (
             <NavLink key={href} href={href} navigate={go}
-              className={`text-[13px] transition-colors ${path === href ? 'text-white' : 'text-[#9aa0ab] hover:text-white'}`}>
+              className={`text-[13px] transition-colors ${path === href ? 'font-semibold text-white' : 'text-white/90 hover:text-white'}`}>
               {label}
             </NavLink>
           ))}
@@ -43,7 +43,7 @@ export default function Header({ path, navigate }: HeaderProps) {
         <div className="lg:hidden border-t border-white/[.06] bg-[#0b0b0d] px-5 py-5">
           <nav className="container flex flex-col gap-5">
             {navItems.map(([label, href]) => (
-              <NavLink key={href} href={href} navigate={go} className="text-left text-sm text-[#c7cbd3]">{label}</NavLink>
+              <NavLink key={href} href={href} navigate={go} className="text-left text-sm text-white">{label}</NavLink>
             ))}
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="button-primary justify-center">
               Discuss Your Project <ArrowUpRight size={15} />

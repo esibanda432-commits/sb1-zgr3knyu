@@ -31,7 +31,7 @@ export default function Home({ navigate }: Props) {
             <span data-nosnippet>100+ Businesses Served</span>
           </div>
           <h1 className="display reveal mx-auto max-w-5xl text-5xl font-bold sm:text-6xl md:text-8xl">
-            Go To Market Systems <span className="accent-text">For Businesses Ready to Scale</span>
+            Go To Market Systems For Businesses Ready to Scale
           </h1>
           <p className="reveal mx-auto mt-7 max-w-2xl text-lg leading-8 muted">
             We create demand, capture intent and convert it into revenue, all within one connected system.
