@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { posts, bookingUrl } from '../data/siteData';
+import Photo from '../components/Photo';
 
 interface Props { slug: string; navigate: (path: string) => void; }
 
@@ -27,7 +28,8 @@ export default function BlogPost({ slug, navigate }: Props) {
             <span>·</span>
             <span className="inline-flex items-center gap-1"><Clock size={14} />{post.readTime}</span>
           </div>
-          <p className="mt-12 text-xl leading-9 text-[#e6e8ec]">{post.excerpt}</p>
+          <Photo src={post.image} alt={post.title} className="mt-10 aspect-[16/8] w-full rounded-2xl" />
+          <p className="mt-10 text-xl leading-9 text-[#e6e8ec]">{post.excerpt}</p>
           <div className="mt-10 space-y-6 text-[17px] leading-8 text-[#c6cad2]">
             {post.body.map((block, i) => {
               if ('h2' in block) return <h2 key={i} className="display pt-6 text-2xl font-bold text-white sm:text-3xl">{block.h2}</h2>;

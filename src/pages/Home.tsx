@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { ArrowRight, BarChart3, MousePointer2, Plus, Star, Target } from 'lucide-react';
+import { ArrowRight, Plus, Star } from 'lucide-react';
 import { bookingUrl, faqs, partners, heroAvatars, testimonials, testimonialLinks, featuredTestimonialIndices } from '../data/siteData';
 import SectionHeading from '../components/SectionHeading';
 import NavLink from '../components/NavLink';
 import StatsBand from '../components/StatsBand';
+import Photo from '../components/Photo';
+import HeroMotion from '../components/HeroMotion';
+import { whoWeServe } from '../data/serve';
 
 interface Props { navigate: (path: string) => void; }
 
@@ -15,6 +18,7 @@ export default function Home({ navigate }: Props) {
     <div className="pt-[88px]">
       {/* SECTION 1 — HERO */}
       <section className="relative flex min-h-[680px] items-center overflow-hidden">
+        <HeroMotion />
         <div className="glow left-1/2 top-0 -translate-x-1/2" />
         <div className="container relative text-center">
           <div className="reveal mx-auto mb-8 inline-flex items-center gap-3 rounded-full border border-white/[.1] bg-white/[.03] px-4 py-2 text-xs text-[#cdd2dc]" style={{ boxShadow: '0 0 24px var(--accent-glow)' }}>
@@ -70,27 +74,24 @@ export default function Home({ navigate }: Props) {
         </div>
       </section>
 
-      {/* SECTION 3 — WHAT WE BUILD */}
+      {/* SECTION 3 — WHO WE SERVE */}
       <section className="section-space surface-light">
         <div className="container">
-          <SectionHeading eyebrow="What We Build" title="One System. Deployed to convert sales opportunities into revenue." body="We create demand, capture intent and convert it into revenue, all within one connected system." />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[
-              [Target, '01', 'Create Demand', 'Reach the right people through a considered mix of channels.'],
-              [MousePointer2, '02', 'Capture & Convert', 'Turn attention into intent with clear, useful conversion paths.'],
-              [BarChart3, '03', 'Close: Booked Revenue', 'Give your team qualified opportunities with context attached.'],
-            ].map(([Icon, num, title, body]) => (
-              <div className="panel p-7 transition-transform hover:-translate-y-1" key={num as string}>
-                <div className="mb-8 flex items-center justify-between">
-                  <div className="icon-box"><Icon size={19} /></div>
-                  <span className="text-xs muted">{num as string}</span>
+          <SectionHeading eyebrow="Industries" title="Who We Serve" body="We help businesses in these industries acquire more customers and generate new opportunities." />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {whoWeServe.map(item => (
+              <article key={item.title} className="serve-card group relative overflow-hidden rounded-2xl">
+                <Photo src={item.image} alt={item.alt} className="serve-photo absolute inset-0 h-full w-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f]/95 via-[#0a0b0f]/40 to-transparent" />
+                <div className="relative flex h-full min-h-[360px] flex-col justify-end p-6 text-white">
+                  <span className="mb-4 h-[3px] w-10 rounded bg-[var(--accent-ink)] transition-all duration-300 group-hover:w-16" />
+                  <h3 className="text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{item.blurb}</p>
                 </div>
-                <h3 className="text-xl font-semibold">{title as string}</h3>
-                <p className="mt-3 text-sm leading-7 muted">{body as string}</p>
-              </div>
+              </article>
             ))}
           </div>
-          <NavLink href="/go-to-market-systems" navigate={navigate} className="button-ghost mt-8">
+          <NavLink href="/go-to-market-systems" navigate={navigate} className="button-ghost mt-10">
             Explore our Go To Market System <ArrowRight size={16} />
           </NavLink>
         </div>

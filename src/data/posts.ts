@@ -11,13 +11,14 @@ export interface Post {
   excerpt: string;
   date: string;
   readTime: string;
+  image: string;
   body: Block[];
   sources: string[];
 }
 
 const slugify = (title: string) => title.toLowerCase().replace(/ /g, '-');
 
-const raw: Omit<Post, 'slug'>[] = [
+const raw: Omit<Post, 'slug' | 'image'>[] = [
   {
     category: 'B2B',
     title: 'The modern B2B growth system',
@@ -172,4 +173,18 @@ const raw: Omit<Post, 'slug'>[] = [
   },
 ];
 
-export const posts: Post[] = raw.map(p => ({ ...p, slug: slugify(p.title) }));
+// One stock photo per article (same order as the articles above).
+const photoIds = [
+  'photo-1560264280-88b68371db39',
+  'photo-1556761175-4b46a572b786',
+  'photo-1541746972996-4e0b0f43e02a',
+  'photo-1522202176988-66273c2fd55f',
+  'photo-1549923746-c502d488b3ea',
+  'photo-1572021335469-31706a17aaef',
+];
+
+export const posts: Post[] = raw.map((p, i) => ({
+  ...p,
+  slug: slugify(p.title),
+  image: `https://images.unsplash.com/${photoIds[i]}?auto=format&fit=crop&w=1200&q=80`,
+}));

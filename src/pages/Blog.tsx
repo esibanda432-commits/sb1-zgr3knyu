@@ -2,6 +2,7 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { useState } from 'react';
 import { posts } from '../data/siteData';
 import NavLink from '../components/NavLink';
+import Photo from '../components/Photo';
 
 interface Props { navigate: (path: string) => void; }
 
@@ -31,8 +32,10 @@ export default function Blog({ navigate }: Props) {
         <div className="container grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map(post => (
           <article key={post.slug} className="panel group overflow-hidden">
-            <div className="surface-dark h-48 bg-gradient-to-br from-[#102838] via-[#101923] to-[#1a1d25] p-6">
-              <span className="rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider accent-text">{post.category}</span>
+            <div className="relative h-48 overflow-hidden">
+              <Photo src={post.image} alt={post.title} className="h-full w-full transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">{post.category}</span>
             </div>
             <div className="p-7">
               <div className="flex items-center gap-3 text-xs muted">

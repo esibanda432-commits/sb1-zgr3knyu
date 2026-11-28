@@ -90,7 +90,7 @@ export const caseStudies = [
     headlineFigure: '3', headlineLabel: 'High-Ticket Jobs Closed', timeframe: '28 Days', timeframeNum: 28, icon: 'trophy',
     challenge: 'Inbound demand was difficult to predict and the team needed a reliable way to create new opportunities.',
     deployed: 'Targeted Meta Ads campaigns, conversion-led assets and a practical pipeline review cadence.',
-    results: 'The business gained control over its opportunity flow and a process it could keep improving.',
+    results: 'The business gained control over its opportunity flow and a process it could keep improving, generating £44k in revenue.',
     quote: 'They understood exactly what we needed and went above and beyond to deliver it.',
   },
 ];
