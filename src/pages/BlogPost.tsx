@@ -21,7 +21,7 @@ export default function BlogPost({ slug, navigate }: Props) {
           <button onClick={() => navigate('/blog')} className="mb-12 flex w-fit items-center gap-2 text-sm accent-text">
             <ArrowLeft size={15} /> Back to Blogs &amp; Articles
           </button>
-          <span className="rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider accent-text">{post.category}</span>
+          <span className="rounded-full border border-white/20 bg-white/[.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#c4c8cf]">{post.category}</span>
           <h1 className="display mt-6 text-5xl font-bold sm:text-6xl">{post.title}</h1>
           <div className="mt-6 flex items-center gap-3 text-sm muted">
             <span>{post.date}</span>

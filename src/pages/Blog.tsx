@@ -20,7 +20,7 @@ export default function Blog({ navigate }: Props) {
           <div className="mt-10 flex gap-2">
             {['All', 'B2B', 'B2C'].map(item => (
               <button key={item} onClick={() => setFilter(item)}
-                className={`rounded-full border px-5 py-2 text-sm transition-colors ${filter === item ? 'accent-border accent-bg text-white' : 'border-white/[.1] text-[#9aa0ab] hover:text-white'}`}>
+                className={`rounded-full border px-5 py-2 text-sm transition-colors ${filter === item ? 'border-white bg-white text-[#0b0b0d] font-medium' : 'border-white/[.1] text-[#9aa0ab] hover:text-white'}`}>
                 {item}
               </button>
             ))}

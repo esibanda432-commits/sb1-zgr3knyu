@@ -24,7 +24,7 @@ export default function Home({ navigate }: Props) {
             <div className="flex items-center">
               {heroAvatars.map((src, i) => (
                 <img key={i} src={src} alt="" loading="lazy"
-                  className="relative h-7 w-7 rounded-full object-cover border-2 border-[#0a0b0f]"
+                  className="relative h-7 w-7 rounded-full object-cover border-2 border-[#0b0b0d]"
                   style={{ marginLeft: i === 0 ? 0 : '-17px', zIndex: heroAvatars.length - i }} />
               ))}
             </div>
@@ -81,7 +81,7 @@ export default function Home({ navigate }: Props) {
             {whoWeServe.map(item => (
               <article key={item.title} className="serve-card group relative overflow-hidden rounded-2xl">
                 <Photo src={item.image} alt={item.alt} className="serve-photo absolute inset-0 h-full w-full" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f]/95 via-[#0a0b0f]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d]/95 via-[#0b0b0d]/40 to-transparent" />
                 <div className="relative flex h-full min-h-[360px] flex-col justify-end p-6 text-white">
                   <span className="mb-4 h-[3px] w-10 rounded bg-[var(--accent-ink)] transition-all duration-300 group-hover:w-16" />
                   <h3 className="text-xl font-semibold">{item.title}</h3>
