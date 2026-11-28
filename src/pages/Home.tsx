@@ -19,7 +19,6 @@ export default function Home({ navigate }: Props) {
       {/* SECTION 1 — HERO */}
       <section className="relative flex min-h-[680px] items-center overflow-hidden">
         <HeroMotion />
-        <div className="glow left-1/2 top-0 -translate-x-1/2" />
         <div className="container relative text-center">
           <div className="reveal mx-auto mb-8 inline-flex items-center gap-3 rounded-full border border-white/[.1] bg-white/[.03] px-4 py-2 text-xs text-[#cdd2dc]" style={{ boxShadow: '0 0 24px var(--accent-glow)' }}>
             <div className="flex items-center">
