@@ -271,5 +271,15 @@ a.accent-text, button.accent-text { color: var(--link); }
 .deck-card .serve-photo { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .deck-card:hover .serve-photo { transform: scale(1.05); }
 .deck-dim { position: absolute; inset: 0; background: #000; opacity: var(--d, 0); pointer-events: none; }
-@media (max-width: 640px) { .deck-card { height: 340px; top: calc(100px + var(--i) * 16px); } }
+@media (max-width: 767px) { .deck-card { height: 340px; top: calc(100px + var(--i) * 16px); } }
+/* Desktop & tablet: plain cards side by side, no stacking */
+@media (min-width: 768px) {
+  .deck { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 0; }
+  .deck-card { position: relative; top: auto; height: auto; min-height: 360px; margin-bottom: 0; transform: none !important; border-radius: 16px; box-shadow: 0 10px 30px rgba(14,19,27,.12); transition: transform .3s, box-shadow .3s; }
+  .deck-card:hover { transform: translateY(-4px) !important; box-shadow: 0 18px 40px rgba(14,19,27,.2); }
+  .deck-card .serve-photo { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .deck-card:hover .serve-photo { transform: scale(1.07); }
+  .deck-dim { display: none; }
+}
+@media (min-width: 1024px) { .deck { grid-template-columns: repeat(4, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .deck-card { transform: none !important; } }

@@ -36,12 +36,10 @@ export default function ServeDeck() {
         <article key={item.title} ref={el => { refs.current[i] = el; }} className="deck-card group" style={{ ['--i' as string]: i }}>
           <Photo src={item.image} alt={item.alt} className="serve-photo absolute inset-0 h-full w-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-          <div className="relative flex h-full flex-col justify-end p-7 text-white sm:p-10">
-            <span className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-white/70">
-              <span className="h-px w-8 bg-white/50" />{String(i + 1).padStart(2, '0')} / {String(whoWeServe.length).padStart(2, '0')}
-            </span>
-            <h3 className="display text-3xl font-bold sm:text-5xl">{item.title}</h3>
-            <p className="mt-3 max-w-xl text-base leading-7 text-white/80">{item.blurb}</p>
+          <div className="relative flex h-full flex-col justify-end p-7 text-white md:p-6">
+            <span className="deck-bar mb-4 h-[3px] w-10 rounded bg-white/70 transition-all duration-300 md:group-hover:w-16" />
+            <h3 className="deck-title display text-3xl font-bold md:text-xl md:font-semibold md:tracking-normal">{item.title}</h3>
+            <p className="mt-3 max-w-xl text-base leading-7 text-white/80 md:mt-2 md:text-sm md:leading-6 md:text-white/75">{item.blurb}</p>
           </div>
           <div className="deck-dim" />
         </article>
