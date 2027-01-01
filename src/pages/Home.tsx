@@ -1,54 +1,87 @@
-import { useState } from 'react';
-import { ArrowRight, Plus, Star } from 'lucide-react';
-import { bookingUrl, faqs, partners, heroAvatars, testimonials, testimonialLinks, featuredTestimonialIndices } from '../data/siteData';
+import { ArrowRight } from 'lucide-react';
+import { partners } from '../data/partners';
 import SectionHeading from '../components/SectionHeading';
 import NavLink from '../components/NavLink';
-import StatsBand from '../components/StatsBand';
-import ServeDeck from '../components/ServeDeck';
 import HeroMotion from '../components/HeroMotion';
+import SpecialismDeck from '../components/SpecialismDeck';
+import VacancyCarousel from '../components/VacancyCarousel';
+import Photo from '../components/Photo';
+import { TEAM_PHOTO } from '../data/specialisms';
+import { SITE } from '../config';
 
 interface Props { navigate: (path: string) => void; }
 
 export default function Home({ navigate }: Props) {
-  const featured = featuredTestimonialIndices.map(i => testimonials[i]);
-  const [openFaq, setOpenFaq] = useState(0);
-
   return (
-    <div className="pt-[88px]">
-      {/* SECTION 1 — HERO */}
-      <section className="relative flex min-h-[680px] items-center overflow-hidden">
+    <div>
+      {/* HERO */}
+      <section className="relative flex min-h-[760px] items-center overflow-hidden pb-16 pt-[140px] md:pb-24 md:pt-[150px]">
         <HeroMotion />
         <div className="container relative text-center">
-          <div className="reveal mx-auto mb-8 inline-flex items-center gap-3 rounded-full border border-white/[.1] bg-white/[.03] px-4 py-2 text-xs text-[#cdd2dc]" style={{ boxShadow: '0 0 24px var(--accent-glow)' }}>
-            <div className="flex items-center">
-              {heroAvatars.map((src, i) => (
-                <img key={i} src={src} alt="" loading="lazy"
-                  className="relative h-7 w-7 rounded-full object-cover border-2 border-[#0b0b0d]"
-                  style={{ marginLeft: i === 0 ? 0 : '-17px', zIndex: heroAvatars.length - i }} />
-              ))}
-            </div>
-            <span data-nosnippet>100+ Businesses Served</span>
-          </div>
           <h1 className="display reveal mx-auto max-w-5xl text-5xl font-bold sm:text-6xl md:text-8xl">
-            Go To Market Systems For Businesses Ready to Scale
+            Empowering Workforces Through Exceptional Talent<span className="blue-dot">.</span>
           </h1>
-          <p className="reveal mx-auto mt-7 max-w-2xl text-lg leading-8 muted">
-            We create demand, capture intent and convert it into revenue, all within one connected system.
-          </p>
-          <div className="reveal mt-9">
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="button-primary">
-              Discuss Your Project <ArrowRight size={17} />
-            </a>
+          <div className="reveal mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2 md:gap-5">
+            <NavLink href="/jobs" navigate={navigate} className="hero-box group">
+              <h2 className="display text-2xl font-bold md:text-3xl">Find a Job</h2>
+              <p className="mt-2 text-[15px] leading-7 text-[#4b515a]">Explore opportunities that match your skills and ambitions.</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1d6a89]">Search jobs <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+            </NavLink>
+            <NavLink href="/employers" navigate={navigate} className="hero-box group">
+              <h2 className="display text-2xl font-bold md:text-3xl">Hire Talent</h2>
+              <p className="mt-2 text-[15px] leading-7 text-[#4b515a]">Access skilled candidates and tailored recruitment support.</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1d6a89]">Request talent <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+            </NavLink>
           </div>
         </div>
       </section>
 
-      {/* KEY FIGURES */}
-      <StatsBand />
+      {/* OUR SPECIALISMS */}
+      <section className="section-space surface-light surface-white">
+        <div className="container">
+          <SectionHeading eyebrow="Specialisms" title="Our Specialisms." body="Specialist recruitment across the industries that keep the UK building, making and moving." />
+          <SpecialismDeck navigate={navigate} />
+        </div>
+      </section>
 
-      {/* SECTION 2 — PARTNER LOGO CAROUSEL */}
+      {/* LATEST VACANCIES */}
+      <section className="section-space surface-light surface-white !pt-0 md:!pt-4">
+        <div className="container">
+          <SectionHeading eyebrow="Vacancies" title="Browse latest vacancies." />
+          <div className="mt-10"><VacancyCarousel navigate={navigate} /></div>
+          <NavLink href="/jobs" navigate={navigate} className="button-ghost mt-8">View all jobs <ArrowRight size={16} /></NavLink>
+          <p className="mt-6 text-xs muted">Example vacancies shown for the mock-up.</p>
+        </div>
+      </section>
+
+      {/* EXPERT SOLUTIONS */}
+      <section className="section-space surface-light" style={{ background: '#f6f6f7' }}>
+        <div className="container grid items-center gap-12 md:grid-cols-2 md:gap-16">
+          <div className="pr-image order-1 md:order-2">
+            <div className="pr-photo"><Photo src={TEAM_PHOTO} alt="Consultants and colleagues meeting around a laptop" className="h-full w-full" /></div>
+            <span className="pr-block" style={{ background: '#d6334a', left: -16, top: '22%' }} />
+            <span className="pr-block" style={{ background: '#d6334a', left: -16, top: 'calc(22% + 70px)', width: 56 }} />
+            <span className="pr-block" style={{ background: '#e8a011', right: -16, top: '8%' }} />
+            <span className="pr-block" style={{ background: '#e8a011', right: -16, top: 'calc(8% + 70px)', width: 56 }} />
+          </div>
+          <div className="order-2 md:order-1">
+            <h2 className="display text-4xl font-bold sm:text-5xl md:text-6xl text-[var(--text)]">
+              Expert solutions<span className="blue-dot">.</span> Strategic partnerships<span className="blue-dot">.</span> Proven results<span className="blue-dot">.</span>
+            </h2>
+            <p className="mt-7 text-lg leading-8 text-[#3a3f47]">
+              Our specialist consultants combine deep knowledge of UK manufacturing, engineering, industrial and automotive hiring with a personal, hands-on approach. We take the time to understand each client and candidate, delivering a service that consistently leads to successful, long-term placements.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <NavLink href="/about" navigate={navigate} className="pill-btn pill-fill">More About Us</NavLink>
+              <a href={`mailto:${SITE.email}`} className="pill-btn pill-line">Get in touch</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUSTED PARTNERS (same carousel as the live site) */}
       <section className="border-y border-white/[.07] py-14">
-        <p className="mb-9 text-center text-xs uppercase tracking-[.2em] text-[#9aa0ab]">Some of our partners</p>
+        <p className="mb-9 text-center text-xs uppercase tracking-[.2em] text-[#9aa0ab]">Trusted partners</p>
         <div className="logo-marquee">
           {(['top', 'bottom'] as const).map(row => {
             const items = partners.filter(p => p.row === row);
@@ -58,8 +91,7 @@ export default function Home({ navigate }: Props) {
                   {[...items, ...items].map((p, i) => (
                     <div key={`${p.name}-${i}`} className="logo-marquee-item" aria-hidden={i >= items.length ? true : undefined}>
                       <div className="logo-tile">
-                        <img src={p.logo} alt={i >= items.length ? '' : p.name} loading="lazy" draggable={false}
-                          style={{ height: p.height }} />
+                        <img src={p.logo} alt={i >= items.length ? '' : p.name} loading="lazy" draggable={false} style={{ height: p.height }} />
                       </div>
                     </div>
                   ))}
@@ -71,75 +103,6 @@ export default function Home({ navigate }: Props) {
           <div className="logo-marquee-blur is-right" aria-hidden="true" />
         </div>
       </section>
-
-      {/* SECTION 3 — WHO WE SERVE */}
-      <section className="section-space surface-light">
-        <div className="container">
-          <SectionHeading eyebrow="Industries" title="Who We Serve" body="We help businesses in these industries acquire more customers and generate new opportunities." />
-          <ServeDeck />
-          <NavLink href="/go-to-market-systems" navigate={navigate} className="button-ghost mt-10">
-            Explore our Go To Market System <ArrowRight size={16} />
-          </NavLink>
-        </div>
-      </section>
-
-      {/* SECTION 4 — FEATURED CASE STUDIES */}
-      <section className="section-space surface-dark-2">
-        <div className="container">
-          <SectionHeading eyebrow="Case Studies" title="Feedback From Client Work" />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {featured.map(([role, company, quote], fi) => {
-              const actualIndex = featuredTestimonialIndices[fi];
-              return (
-                <a key={company} href={`/case-studies#${testimonialLinks[actualIndex]}`}
-                  onClick={e => { e.preventDefault(); navigate(`/case-studies#${testimonialLinks[actualIndex]}`); }}
-                  className="panel group p-7 transition-all hover:-translate-y-1 accent-hover-border flex flex-col">
-                  <div className="mb-6 flex gap-1" role="img" aria-label="Rated 5 out of 5">
-                    {[0, 1, 2, 3, 4].map(n => <Star key={n} size={17} fill="#F5B83D" stroke="#F5B83D" />)}
-                  </div>
-                  <p className="flex-1 text-base leading-7 text-[#e7e9ed]">"{quote}"</p>
-                  <div className="mt-6 border-t border-white/[.08] pt-5">
-                    <p className="text-sm font-semibold">{role}</p>
-                    <p className="text-sm muted">{company}</p>
-                    <p className="mt-4 inline-flex items-center gap-1 text-xs text-[var(--accent-light)]">
-                      Read the case study <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                    </p>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-          <div className="mt-10 text-center">
-            <NavLink href="/case-studies" navigate={navigate} className="button-ghost">
-              View All Case Studies <ArrowRight size={16} />
-            </NavLink>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5 — FAQs */}
-      <section className="section-space surface-light">
-        <div className="container max-w-3xl">
-          <SectionHeading align="center" eyebrow="FAQs" title="Frequently Asked Questions" />
-          <div className="mt-12 border-t border-[var(--line)]">
-            {faqs.map(([q, a], i) => (
-              <Faq key={q} q={q} a={a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? -1 : i)} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function Faq({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
-  return (
-    <div className={`faq-item ${open ? 'is-open' : ''}`}>
-      <button className="faq-q" onClick={onToggle} aria-expanded={open}>
-        <span>{q}</span>
-        <span className="icon-box" aria-hidden="true"><Plus size={16} /></span>
-      </button>
-      <div className="faq-a"><div><p>{a}</p></div></div>
     </div>
   );
 }

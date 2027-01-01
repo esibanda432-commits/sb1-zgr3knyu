@@ -6,34 +6,25 @@ const distDir = join(process.cwd(), 'dist');
 const template = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
 const routes = [
-  { path: '/', title: 'Renvra Group', description: 'Renvra Group builds Go-To-Market systems that generate demand, capture intent and convert it into revenue. Deployed within 14 days.' },
-  { path: '/go-to-market-systems', title: 'Go To Market Systems | Renvra Group', description: 'One connected system to create demand, capture intent and convert opportunities into revenue.' },
-  { path: '/leadership', title: 'Company Leadership | Renvra Group', description: 'Meet the leadership behind Renvra Group.' },
-  { path: '/case-studies', title: 'Case Studies | Renvra Group', description: 'See how Renvra Group builds systems for better conversations and stronger pipelines.' },
-  { path: '/blog', title: 'Blogs & Articles | Renvra Group', description: 'Practical thinking for businesses building better routes to market.' },
-  { path: '/about', title: 'About Us | Renvra Group', description: 'Learn about Renvra Group and our approach to building dependable growth systems.' },
+  { path: '/', title: 'Renvra Group', description: 'Renvra Group is a specialist recruitment consultancy for UK manufacturing, engineering, industrial and automotive hiring.' },
+  { path: '/jobs', title: 'Jobs | Renvra Group', description: 'Browse manufacturing, engineering, industrial and automotive jobs across the UK.' },
+  { path: '/specialisms', title: 'Our Specialisms | Renvra Group', description: 'Manufacturing, engineering, industrial and automotive recruitment.' },
+  { path: '/employers', title: 'Employers | Renvra Group', description: 'Skilled, reference-checked talent for UK manufacturing, engineering, industrial and automotive employers.' },
+  { path: '/blog', title: 'Blogs & Articles | Renvra Group', description: 'Practical hiring and career insight for manufacturing, engineering, industrial and automotive.' },
+  { path: '/about', title: 'About Us | Renvra Group', description: 'Renvra Group is a specialist recruitment consultancy built around skilled trades.' },
 ];
-
-// Read titles and excerpts straight from src/data/posts.ts, so new articles are prerendered automatically.
-const postsSource = readFileSync(join(process.cwd(), 'src/data/posts.ts'), 'utf-8');
-const blogPosts = [...postsSource.matchAll(/title: '([^']+)',\s*excerpt: '([^']+)'/g)].map(([, title, excerpt]) => ({
-  slug: title.toLowerCase().replace(/ /g, '-'),
-  title,
-  excerpt,
-}));
 
 const NAV = [
-  ['Go To Market Systems', '/go-to-market-systems'],
-  ['Company Leadership', '/leadership'],
-  ['Case Studies', '/case-studies'],
-  ['Blogs & Articles', '/blog'],
   ['About Us', '/about'],
+  ['Our Specialisms', '/specialisms'],
+  ['Employers', '/employers'],
+  ['Blogs & Articles', '/blog'],
 ];
 const H1 = {
-  '/': 'Go To Market Systems For Businesses Ready to Scale',
-  '/go-to-market-systems': 'One System. Deployed to convert sales opportunities into revenue.',
-  '/leadership': 'Company Leadership',
-  '/case-studies': 'Case Studies',
+  '/': 'Empowering Workforces Through Exceptional Talent',
+  '/jobs': 'Jobs',
+  '/specialisms': 'Our Specialisms',
+  '/employers': 'Employers',
   '/blog': 'Blogs & Articles',
   '/about': 'About Renvra Group',
 };
@@ -65,14 +56,8 @@ function generatePage(route) {
   const navSchema = {
     '@context': 'https://schema.org',
     '@type': 'SiteNavigationElement',
-    name: ['Go To Market Systems', 'Company Leadership', 'Case Studies', 'Blogs & Articles', 'About Us'],
-    url: [
-      `${SITE_URL}/go-to-market-systems`,
-      `${SITE_URL}/leadership`,
-      `${SITE_URL}/case-studies`,
-      `${SITE_URL}/blog`,
-      `${SITE_URL}/about`,
-    ],
+    name: NAV.map(n => n[0]),
+    url: NAV.map(n => SITE_URL + n[1]),
   };
 
   const crumbs = [{ name: 'Home', url: SITE_URL }];
@@ -106,18 +91,6 @@ for (const route of routes) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'index.html'), generatePage(route));
   console.log(`Prerendered: ${route.path}`);
-}
-
-for (const post of blogPosts) {
-  const postPath = `/blog/${post.slug}`;
-  const postDir = join(distDir, 'blog', post.slug);
-  mkdirSync(postDir, { recursive: true });
-  writeFileSync(join(postDir, 'index.html'), generatePage({
-    path: postPath,
-    title: `${post.title} | Renvra Group`,
-    description: post.excerpt,
-  }));
-  console.log(`Prerendered: ${postPath}`);
 }
 
 console.log('Prerendering complete.');

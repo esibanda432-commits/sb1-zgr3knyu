@@ -275,3 +275,44 @@ a.accent-text, button.accent-text { color: var(--link); }
 }
 @media (min-width: 1024px) { .deck { grid-template-columns: repeat(4, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .deck-card { transform: none !important; } }
+
+/* ---------- Recruitment additions ---------- */
+.surface-white { background: #fff; }
+.spec-tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+.spec-tab:hover { background: rgba(255,255,255,.18); }
+.spec-tab-solid { border-color: transparent; }
+.spec-tab-solid:hover { filter: brightness(1.12); }
+.vac-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 18px; -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none; }
+.vac-track::-webkit-scrollbar { display: none; }
+.vac-card { --tint: color-mix(in srgb, var(--c) 55%, #fff); flex: 0 0 min(88%, 460px); scroll-snap-align: start; background: #f6f6f6; border-radius: 30px 30px 30px 30px; border-left: 14px solid var(--tint); border-bottom: 14px solid var(--tint); padding: 34px 26px 28px 30px; color: #2a2d33; }
+.vac-icon { display: inline-flex; flex-direction: column; gap: 5px; }
+.vac-icon i { display: block; width: 26px; height: 11px; background: var(--tint); }
+.vac-meta { margin-top: 24px; background: #fff; border-radius: 22px; padding: 22px 26px; display: grid; gap: 10px; font-size: 18px; }
+.vac-meta li { display: flex; align-items: flex-start; gap: 14px; }
+.vac-meta svg { flex: none; margin-top: 3px; }
+.vac-btn { display: inline-flex; align-items: center; padding: 16px 30px; border-radius: 999px; background: var(--tint); color: #2a2d33; font-weight: 700; font-size: 18px; transition: filter .2s; }
+.vac-btn:hover { filter: brightness(.95); }
+.vac-filter { display: inline-flex; align-items: center; gap: 22px; padding: 22px 36px 22px 34px; border-radius: 999px; background: #f4f4f5; color: #2a2d33; font-weight: 700; font-size: 20px; }
+.vac-filter svg { flex: none; }
+.vac-menu { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 100%; background: #fff; border-radius: 22px; padding: 8px; box-shadow: 0 16px 40px rgba(14,19,27,.18); border: 1px solid rgba(17,19,23,.08); }
+.vac-menu button { display: flex; width: 100%; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; font-size: 16px; color: #2a2d33; white-space: nowrap; }
+.vac-menu button:hover { background: #f4f4f5; }
+.vac-arrows { margin-top: 18px; display: inline-flex; gap: 6px; padding: 14px 22px; border-radius: 999px; background: #e0efef; }
+.vac-arrows button { padding: 8px 18px; color: #2a2d33; transition: transform .2s; }
+.vac-arrows button:hover { transform: scale(1.12); }
+
+/* Hero boxes (white) */
+.hero-box { display: block; text-align: left; padding: 28px; border-radius: 22px; background: #fff; color: #111317; box-shadow: 0 18px 40px rgba(0,0,0,.28); transition: transform .25s, box-shadow .25s; }
+.hero-box:hover { transform: translateY(-3px); box-shadow: 0 24px 50px rgba(0,0,0,.36); }
+.blue-dot { color: var(--accent-light); }
+
+/* Proven results image */
+.pr-image { position: relative; }
+.pr-image .pr-photo { border-radius: 24px 24px 24px 120px; overflow: hidden; aspect-ratio: 4 / 3; background: #16171a; }
+.pr-block { position: absolute; width: 74px; height: 44px; }
+@media (min-width: 768px) { .pr-block { width: 110px; height: 60px; } }
+.pill-btn { display: inline-flex; align-items: center; justify-content: center; padding: 18px 34px; border-radius: 999px; font-weight: 700; font-size: 17px; transition: filter .2s, background .2s; border: 2px solid #111317; }
+.pill-fill { background: var(--accent-light); border-color: var(--accent-light); color: #0b0b0d; }
+.pill-fill:hover { filter: brightness(1.08); }
+.pill-line { color: #111317; }
+.pill-line:hover { background: #111317; color: #fff; }
