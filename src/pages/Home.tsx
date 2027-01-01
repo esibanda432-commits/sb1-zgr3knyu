@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { partners } from '../data/partners';
 import SectionHeading from '../components/SectionHeading';
 import NavLink from '../components/NavLink';
@@ -15,22 +15,18 @@ export default function Home({ navigate }: Props) {
   return (
     <div>
       {/* HERO */}
-      <section className="relative flex min-h-[760px] items-center overflow-hidden pb-16 pt-[140px] md:pb-24 md:pt-[150px]">
+      <section className="relative flex min-h-[720px] items-center overflow-hidden pb-16 pt-[160px] md:pb-24 md:pt-[170px]">
         <HeroMotion />
         <div className="container relative text-center">
-          <h1 className="display reveal mx-auto max-w-5xl text-5xl font-bold sm:text-6xl md:text-8xl">
+          <h1 className="display hero-title reveal mx-auto max-w-5xl text-5xl font-extrabold sm:text-6xl md:text-8xl">
             Empowering Workforces Through Exceptional Talent<span className="blue-dot">.</span>
           </h1>
-          <div className="reveal mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2 md:gap-5">
-            <NavLink href="/jobs" navigate={navigate} className="hero-box group">
-              <h2 className="display text-2xl font-bold md:text-3xl">Find a Job</h2>
-              <p className="mt-2 text-[15px] leading-7 text-[#4b515a]">Explore opportunities that match your skills and ambitions.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1d6a89]">Search jobs <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+          <div className="reveal mt-10 flex flex-nowrap items-center justify-center gap-3 sm:gap-5">
+            <NavLink href="/jobs" navigate={navigate} className="hero-btn group">
+              <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" /> Find a Job
             </NavLink>
-            <NavLink href="/employers" navigate={navigate} className="hero-box group">
-              <h2 className="display text-2xl font-bold md:text-3xl">Hire Talent</h2>
-              <p className="mt-2 text-[15px] leading-7 text-[#4b515a]">Access skilled candidates and tailored recruitment support.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1d6a89]">Request talent <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+            <NavLink href="/employers" navigate={navigate} className="hero-btn group">
+              Hire Talent <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </NavLink>
           </div>
         </div>
@@ -73,7 +69,7 @@ export default function Home({ navigate }: Props) {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <NavLink href="/about" navigate={navigate} className="pill-btn pill-fill">More About Us</NavLink>
-              <a href={`mailto:${SITE.email}`} className="pill-btn pill-line">Get in touch</a>
+              <a href={SITE.contactUrl} target="_blank" rel="noopener noreferrer" className="pill-btn pill-line">Get in touch</a>
             </div>
           </div>
         </div>

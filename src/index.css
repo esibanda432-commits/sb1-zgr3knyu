@@ -316,3 +316,9 @@ a.accent-text, button.accent-text { color: var(--link); }
 .pill-fill:hover { filter: brightness(1.08); }
 .pill-line { color: #111317; }
 .pill-line:hover { background: #111317; color: #fff; }
+
+.hero-title { font-weight: 800; letter-spacing: -.05em; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+.hero-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--accent-light); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .01em; background: rgba(58,158,196,.08); white-space: nowrap; transition: background .25s, box-shadow .25s, transform .25s; }
+.hero-btn:hover { background: var(--accent); border-color: var(--accent); box-shadow: 0 8px 24px rgba(40,128,164,.35); transform: translateY(-2px); }
+@media (max-width: 400px) { .hero-btn { padding: 11px 16px; font-size: 14px; gap: 8px; } }
+.deck-card .serve-photo { filter: saturate(.8) brightness(.85); }

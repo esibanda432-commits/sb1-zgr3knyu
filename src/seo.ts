@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://renvra-group.com';
-const HOME = 'Renvra Group is a specialist recruitment consultancy for UK manufacturing, engineering, industrial and automotive hiring.';
+const HOME = 'Renvra Group takes a project-driven approach to talent solutions, connecting businesses across manufacturing, engineering and industrial sectors with exceptional expertise.';
 export const pageMeta: Record<string, { title: string; description: string }> = {
   '/': { title: 'Renvra Group', description: HOME },
   '/jobs': { title: 'Jobs | Renvra Group', description: 'Browse manufacturing, engineering, industrial and automotive jobs across the UK.' },

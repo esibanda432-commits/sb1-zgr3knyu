@@ -6,7 +6,7 @@ const distDir = join(process.cwd(), 'dist');
 const template = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
 const routes = [
-  { path: '/', title: 'Renvra Group', description: 'Renvra Group is a specialist recruitment consultancy for UK manufacturing, engineering, industrial and automotive hiring.' },
+  { path: '/', title: 'Renvra Group', description: 'Renvra Group takes a project-driven approach to talent solutions, connecting businesses across manufacturing, engineering and industrial sectors with exceptional expertise.' },
   { path: '/jobs', title: 'Jobs | Renvra Group', description: 'Browse manufacturing, engineering, industrial and automotive jobs across the UK.' },
   { path: '/specialisms', title: 'Our Specialisms | Renvra Group', description: 'Manufacturing, engineering, industrial and automotive recruitment.' },
   { path: '/employers', title: 'Employers | Renvra Group', description: 'Skilled, reference-checked talent for UK manufacturing, engineering, industrial and automotive employers.' },

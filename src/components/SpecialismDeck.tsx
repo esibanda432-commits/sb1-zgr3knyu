@@ -36,11 +36,12 @@ export default function SpecialismDeck({ navigate }: { navigate: (p: string) => 
       {specialisms.map((item, i) => (
         <article key={item.slug} ref={el => { refs.current[i] = el; }} className="deck-card group" style={{ ['--i' as string]: i }}>
           <Photo srcs={item.images} alt={item.alt} className="serve-photo absolute inset-0 h-full w-full" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/25" />
           <div className="relative flex h-full flex-col justify-end p-7 text-white md:p-6">
             <span className="mb-4 h-[3px] w-10 rounded transition-all duration-300 md:group-hover:w-16" style={{ background: item.color }} />
-            <h3 className="display text-3xl font-bold md:text-xl md:font-semibold md:tracking-normal">{item.title}</h3>
-            <p className="mt-3 max-w-xl text-base leading-7 text-white/80 md:mt-2 md:text-sm md:leading-6 md:text-white/75">{item.blurb}</p>
+            <h3 className="display text-3xl font-bold md:text-xl md:font-semibold md:tracking-normal [text-shadow:0_2px_12px_rgba(0,0,0,.6)]">{item.title}</h3>
+            <p className="mt-3 max-w-xl text-base leading-7 text-white/90 md:mt-2 md:text-sm md:leading-6 md:text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">{item.blurb}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <NavLink href={`/jobs/${item.slug}`} navigate={navigate} className="spec-tab spec-tab-solid" style={{ background: item.color }}>
                 See jobs <ArrowRight size={13} />

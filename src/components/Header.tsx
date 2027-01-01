@@ -28,9 +28,9 @@ export default function Header({ path, navigate }: HeaderProps) {
   const solid = scrolled || open;
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-[background,backdrop-filter] duration-300 ${solid ? 'bg-[#0b0b0d]/70 backdrop-blur-xl' : 'bg-transparent'}`}>
-      <div className="container flex h-[88px] items-center justify-between gap-8">
+      <div className="container flex h-[104px] items-center justify-between gap-8">
         <NavLink href="/" navigate={go} aria-label="Renvra Group home" className="shrink-0">
-          <img src="/Renvra_group_logo_trimmed.png" alt="Renvra Group" className="h-[44px] sm:h-[58px] w-auto max-w-none" />
+          <img src="/Renvra_group_logo_bright.png" alt="Renvra Group" className="h-[56px] sm:h-[76px] w-auto max-w-none" />
         </NavLink>
         <nav aria-label="Main" className="hidden lg:flex items-center gap-8">
           {navItems.map(([label, href]) => (
