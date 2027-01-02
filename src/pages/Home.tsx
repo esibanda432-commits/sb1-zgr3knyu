@@ -7,7 +7,6 @@ import SpecialismDeck from '../components/SpecialismDeck';
 import VacancyCarousel from '../components/VacancyCarousel';
 import Photo from '../components/Photo';
 import { TEAM_PHOTO } from '../data/specialisms';
-import { SITE } from '../config';
 
 interface Props { navigate: (path: string) => void; }
 
@@ -22,7 +21,7 @@ export default function Home({ navigate }: Props) {
             Empowering Workforces Through Exceptional Talent<span className="blue-dot">.</span>
           </h1>
           <div className="reveal mt-10 flex flex-nowrap items-center justify-center gap-3 sm:gap-5">
-            <NavLink href="/jobs" navigate={navigate} className="hero-btn group">
+            <NavLink href="/jobs" navigate={navigate} className="hero-btn hero-btn-fill group">
               <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" /> Find a Job
             </NavLink>
             <NavLink href="/employers" navigate={navigate} className="hero-btn group">
@@ -46,8 +45,7 @@ export default function Home({ navigate }: Props) {
           <SectionHeading eyebrow="Vacancies" title="Browse latest vacancies." />
           <div className="mt-10"><VacancyCarousel navigate={navigate} /></div>
           <NavLink href="/jobs" navigate={navigate} className="button-ghost mt-8">View all jobs <ArrowRight size={16} /></NavLink>
-          <p className="mt-6 text-xs muted">Example vacancies shown for the mock-up.</p>
-        </div>
+                  </div>
       </section>
 
       {/* EXPERT SOLUTIONS */}
@@ -69,7 +67,7 @@ export default function Home({ navigate }: Props) {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <NavLink href="/about" navigate={navigate} className="pill-btn pill-fill">More About Us</NavLink>
-              <a href={SITE.contactUrl} target="_blank" rel="noopener noreferrer" className="pill-btn pill-line">Get in touch</a>
+              <NavLink href="/contact" navigate={navigate} className="pill-btn pill-line">Get in touch</NavLink>
             </div>
           </div>
         </div>

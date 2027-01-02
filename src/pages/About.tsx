@@ -1,97 +1,59 @@
-import { ArrowRight, Target, Link2, Rocket } from 'lucide-react';
-import { bookingUrl } from '../data/siteData';
-
-const facts = [
-  ['2024', 'Founded'],
-  ['100+', 'Businesses served'],
-  ['£5M+', 'Pipeline generated'],
-];
-const markets = ['Technology', 'Healthcare', 'Professional Services', 'Security', 'Home Services'];
+import { ArrowRight } from 'lucide-react';
+import PageBanner from '../components/PageBanner';
+import NavLink from '../components/NavLink';
+import CtaBand from '../components/CtaBand';
+import { PHOTOS } from '../data/photos';
+import { SITE } from '../config';
 
 const values = [
-  [Target, 'Results-driven', 'We judge our work by the revenue it produces, not the activity it generates.'],
-  [Link2, 'Fully connected', 'Every channel, asset and follow-up works as part of one system.'],
-  [Rocket, 'Rapid deployment', 'Your system is live within 14 days, so momentum builds from the start.'],
-] as const;
+  ['Specialist focus', 'We do a few things and do them properly.'],
+  ['Honesty', 'Real roles, clear pay and plain answers for candidates and clients.'],
+  ['Consent', 'No CV leaves us without the candidate\u2019s agreement.'],
+  ['Accountability', 'We own our shortlists and tell you when something is not working.'],
+];
 
-export default function About() {
+export default function About({ navigate }: { navigate: (p: string) => void }) {
   return (
-    <div className="pt-[88px]">
-      {/* Intro (dark) */}
-      <section className="section-space relative overflow-hidden">
-        <div className="container relative">
-          <p className="eyebrow mb-5">About us</p>
-          <h1 className="display max-w-4xl text-5xl font-bold sm:text-6xl">About Renvra Group</h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 muted">
-            Renvra Group designs and deploys go-to-market systems that give businesses a consistent, predictable flow of qualified sales opportunities.
-          </p>
+    <>
+      <PageBanner photos={PHOTOS.team} eyebrow="About us" title="Recruitment built around skilled trades." />
 
-          <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] md:grid-cols-4">
-            {facts.map(([value, label]) => (
-              <div key={label} className="bg-[var(--bg)] p-6 sm:p-8">
-                <dt className="text-xs muted">{label}</dt>
-                <dd className="display mt-2 text-3xl font-bold sm:text-4xl">{value}</dd>
-              </div>
-            ))}
-            <div className="bg-[var(--bg)] p-6 sm:p-8">
-              <dt className="text-xs muted">Markets served</dt>
-              <dd className="mt-3 flex flex-wrap gap-1.5">
-                {markets.map(m => (
-                  <span key={m} className="whitespace-nowrap rounded-full border border-[var(--line)] px-2.5 py-1 text-xs font-medium">{m}</span>
-                ))}
-              </dd>
+      <section className="surface-light surface-white section-space">
+        <div className="container grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="display text-3xl font-bold text-[#15171b] md:text-5xl">Who we are<span className="blue-dot">.</span></h2>
+            <div className="prose-rg">
+              <p>Renvra Group is a specialist recruitment consultancy for manufacturing, engineering, industrial and automotive businesses. We take a project-driven approach to talent: each vacancy is a brief with a clear profile, a timeline and a result.</p>
+              <p>We are based in Kington, Herefordshire, and recruit across the UK.</p>
             </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* Story (light) */}
-      <section className="section-space surface-light">
-        <div className="container grid gap-14 lg:grid-cols-3">
-          <div>
-            <h2 className="display text-2xl font-bold">Why we exist</h2>
-            <p className="mt-4 leading-8 muted">
-              Most businesses don't struggle for lack of effort. They struggle because marketing, outreach and sales follow-up run separately, and opportunities are lost in the gaps between them. We were founded in 2024 to close those gaps.
-            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <NavLink href="/register-vacancy" navigate={navigate} className="pill-btn pill-fill">Register a Vacancy <ArrowRight size={17} className="ml-2" /></NavLink>
+              <NavLink href="/jobs" navigate={navigate} className="pill-btn pill-line">Browse jobs</NavLink>
+            </div>
           </div>
           <div>
-            <h2 className="display text-2xl font-bold">How we work</h2>
-            <p className="mt-4 leading-8 muted">
-              Rather than selling isolated services, we deploy one connected system. It creates demand across the right channels, captures intent with assets built for your buyers, and nurtures every lead through to a booked conversation.
-            </p>
-          </div>
-          <div>
-            <h2 className="display text-2xl font-bold">Who we work with</h2>
-            <p className="mt-4 leading-8 muted">
-              We have partnered with businesses in technology and IT, professional services and consultancy, security, healthcare and home services. That range has given us a clear understanding of how different buyers research, evaluate and decide.
-            </p>
+            <h2 className="display text-3xl font-bold text-[#15171b] md:text-4xl">What we stand for<span className="blue-dot">.</span></h2>
+            <ul className="mt-6 grid gap-4">
+              {values.map(([t, d]) => (
+                <li key={t} className="rounded-2xl border border-[#15171b]/10 bg-[#f6f6f7] p-5"><b className="text-[#15171b]">{t}.</b> <span className="text-[#4b515a]">{d}</span></li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Values (dark) */}
-      <section className="section-space">
-        <div className="container">
-          <p className="eyebrow mb-4">What we stand for</p>
-          <h2 className="display max-w-2xl text-3xl font-bold sm:text-4xl">The principles behind every system we build</h2>
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {values.map(([Icon, title, body]) => (
-              <div key={title} className="panel p-7">
-                <div className="icon-box mb-7"><Icon size={19} /></div>
-                <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="mt-3 text-sm leading-7 muted">{body}</p>
-              </div>
-            ))}
+      <section className="section-space surface-dark-2">
+        <div className="container grid gap-10 md:grid-cols-2 md:gap-20">
+          <div>
+            <p className="eyebrow mb-4">For candidates</p>
+            <h2 className="display text-3xl font-bold md:text-4xl">A real conversation, and honest feedback<span className="blue-dot">.</span></h2>
           </div>
-
-          <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-[var(--line)] pt-12 sm:flex-row sm:items-center">
-            <h2 className="display text-3xl font-bold">Ready to make growth more predictable?</h2>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="button-primary shrink-0">
-              Discuss Your Project <ArrowRight size={17} />
-            </a>
+          <div>
+            <p className="text-lg leading-8 muted">Our service is free to candidates. We talk to you about your skills and what you want next, tell you plainly about each role and its pay, and keep you updated after every interview.</p>
+            <p className="mt-5 text-lg leading-8 muted">Questions? Call us on <a className="text-white underline underline-offset-4" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or email <a className="text-white underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           </div>
         </div>
       </section>
-    </div>
+      <CtaBand navigate={navigate} />
+    </>
   );
 }

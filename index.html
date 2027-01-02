@@ -57,6 +57,46 @@
     </script>
   </head>
   <body>
+    <form name="job-application" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input name="bot-field" />
+      <input type="text" name="job" />
+      <input type="text" name="ref" />
+      <input type="text" name="location" />
+      <input type="text" name="first_name" />
+      <input type="text" name="last_name" />
+      <input type="text" name="email" />
+      <input type="text" name="phone" />
+      <input type="text" name="town" />
+      <input type="text" name="right_to_work" />
+      <input type="file" name="cv" />
+      <textarea name="message"></textarea>
+      <input type="text" name="consent" />
+    </form>
+    <form name="register-vacancy" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input name="bot-field" />
+      <input type="text" name="company" />
+      <input type="text" name="contact_name" />
+      <input type="text" name="email" />
+      <input type="text" name="phone" />
+      <input type="text" name="job_title" />
+      <input type="text" name="location" />
+      <input type="text" name="specialism" />
+      <input type="text" name="contract_type" />
+      <input type="text" name="salary" />
+      <input type="text" name="vacancies" />
+      <textarea name="description"></textarea>
+      <input type="file" name="job_spec" />
+      <input type="text" name="consent" />
+    </form>
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="text" name="email" />
+      <input type="text" name="phone" />
+      <input type="text" name="about" />
+      <textarea name="message"></textarea>
+      <input type="text" name="consent" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

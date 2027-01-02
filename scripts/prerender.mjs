@@ -5,14 +5,7 @@ const SITE_URL = 'https://renvra-group.com';
 const distDir = join(process.cwd(), 'dist');
 const template = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
-const routes = [
-  { path: '/', title: 'Renvra Group', description: 'Renvra Group takes a project-driven approach to talent solutions, connecting businesses across manufacturing, engineering and industrial sectors with exceptional expertise.' },
-  { path: '/jobs', title: 'Jobs | Renvra Group', description: 'Browse manufacturing, engineering, industrial and automotive jobs across the UK.' },
-  { path: '/specialisms', title: 'Our Specialisms | Renvra Group', description: 'Manufacturing, engineering, industrial and automotive recruitment.' },
-  { path: '/employers', title: 'Employers | Renvra Group', description: 'Skilled, reference-checked talent for UK manufacturing, engineering, industrial and automotive employers.' },
-  { path: '/blog', title: 'Blogs & Articles | Renvra Group', description: 'Practical hiring and career insight for manufacturing, engineering, industrial and automotive.' },
-  { path: '/about', title: 'About Us | Renvra Group', description: 'Renvra Group is a specialist recruitment consultancy built around skilled trades.' },
-];
+import { routes } from '../src/data/routes.mjs';
 
 const NAV = [
   ['About Us', '/about'],
@@ -20,20 +13,12 @@ const NAV = [
   ['Employers', '/employers'],
   ['Blogs & Articles', '/blog'],
 ];
-const H1 = {
-  '/': 'Empowering Workforces Through Exceptional Talent',
-  '/jobs': 'Jobs',
-  '/specialisms': 'Our Specialisms',
-  '/employers': 'Employers',
-  '/blog': 'Blogs & Articles',
-  '/about': 'About Renvra Group',
-};
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Static outline of the page (site navigation, heading, summary) placed inside #root.
 // Crawlers see real links and headings in the raw HTML; React replaces it on load.
 function staticShell(route) {
-  const heading = H1[route.path] || route.title.split(' | ')[0];
+  const heading = route.h1 || route.title.split(' | ')[0];
   const links = NAV.map(([label, href]) => `<a href="${href}">${esc(label)}</a>`).join('');
   return `<div class="prerender-shell" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">`
     + `<header><a href="/">Renvra Group</a><nav aria-label="Main">${links}</nav></header>`

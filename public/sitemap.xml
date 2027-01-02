@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://renvra-group.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://renvra-group.com/jobs</loc><priority>0.9</priority></url>
-  <url><loc>https://renvra-group.com/employers</loc><priority>0.9</priority></url>
-  <url><loc>https://renvra-group.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/jobs</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/jobs/production-operative</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/jobs/cnc-turner</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/jobs/mig-tig-welder</loc><priority>0.8</priority></url>
   <url><loc>https://renvra-group.com/specialisms</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/specialisms/manufacturing</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/specialisms/engineering</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/specialisms/industrial</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/specialisms/automotive</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/employers</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/register-vacancy</loc><priority>0.8</priority></url>
   <url><loc>https://renvra-group.com/about</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/contact</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/blog/ai-in-recruitment</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/blog/get-the-most-out-of-your-team</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/blog/culture-and-retention</loc><priority>0.8</priority></url>
+  <url><loc>https://renvra-group.com/blog/build-an-inclusive-workplace</loc><priority>0.8</priority></url>
 </urlset>
