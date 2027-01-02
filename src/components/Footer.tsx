@@ -12,7 +12,7 @@ export default function Footer({ navigate }: FooterProps) {
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr] pb-14">
           <div>
             <img src="/Renvra_group_logo_trimmed.png" alt="Renvra Group" className="h-[73px] mb-5 w-auto max-w-none" />
-            <p className="max-w-sm text-sm leading-7 muted">Specialist recruitment for UK manufacturing, engineering, industrial and automotive businesses.</p>
+            <p className="max-w-sm text-sm leading-7 muted">Specialist recruitment for UK businesses.</p>
           </div>
           <div>
             <p className="eyebrow mb-5">Explore</p>

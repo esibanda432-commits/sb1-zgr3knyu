@@ -39,7 +39,7 @@ export default function JobsPage({ navigate, search }: { navigate: (p: string) =
 
   return (
     <>
-      <PageBanner photos={PHOTOS.table} title="Jobs" eyebrow="Find your next role">Manufacturing, engineering, industrial and automotive vacancies across the UK.</PageBanner>
+      <PageBanner photos={PHOTOS.table} title="Jobs" eyebrow="Find your next role">Vacancies across the UK.</PageBanner>
       <section className="surface-light surface-white section-space !pt-12">
         <div className="container">
           <form className="form-card grid gap-4 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]" onSubmit={e => e.preventDefault()} role="search">

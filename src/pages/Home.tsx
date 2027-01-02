@@ -34,7 +34,7 @@ export default function Home({ navigate }: Props) {
       {/* OUR SPECIALISMS */}
       <section className="section-space surface-light surface-white">
         <div className="container">
-          <SectionHeading eyebrow="Specialisms" title="Our Specialisms." body="Specialist recruitment across the industries that keep the UK building, making and moving." />
+          <SectionHeading eyebrow="Specialisms" title="Our Specialisms." />
           <SpecialismDeck navigate={navigate} />
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function Home({ navigate }: Props) {
               Expert solutions<span className="blue-dot">.</span> Strategic partnerships<span className="blue-dot">.</span> Proven results<span className="blue-dot">.</span>
             </h2>
             <p className="mt-7 text-lg leading-8 text-[#3a3f47]">
-              Our specialist consultants combine deep knowledge of UK manufacturing, engineering, industrial and automotive hiring with a personal, hands-on approach. We take the time to understand each client and candidate, delivering a service that consistently leads to successful, long-term placements.
+              Our specialist consultants combine deep sector knowledge with a personal, hands-on approach. We take the time to understand each client and candidate, delivering a service that consistently leads to successful, long-term placements.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <NavLink href="/about" navigate={navigate} className="pill-btn pill-fill">More About Us</NavLink>

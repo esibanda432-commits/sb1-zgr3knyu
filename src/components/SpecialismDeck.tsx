@@ -41,7 +41,6 @@ export default function SpecialismDeck({ navigate }: { navigate: (p: string) => 
           <div className="relative flex h-full flex-col justify-end p-7 text-white md:p-6">
             <span className="mb-4 h-[3px] w-10 rounded transition-all duration-300 md:group-hover:w-16" style={{ background: item.color }} />
             <h3 className="display text-3xl font-bold md:text-xl md:font-semibold md:tracking-normal [text-shadow:0_2px_12px_rgba(0,0,0,.6)]">{item.title}</h3>
-            <p className="mt-3 max-w-xl text-base leading-7 text-white/90 md:mt-2 md:text-sm md:leading-6 md:text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">{item.blurb}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <NavLink href={`/jobs?specialism=${item.slug}`} navigate={navigate} className="spec-tab spec-tab-solid" style={{ background: item.color }}>
                 See jobs <ArrowRight size={13} />

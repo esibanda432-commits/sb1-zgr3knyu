@@ -9,7 +9,7 @@ export const routes = [
   {
     "path": "/jobs",
     "title": "Jobs | Renvra Group",
-    "description": "Search manufacturing, engineering, industrial and automotive jobs across the UK.",
+    "description": "Search skilled jobs across the UK.",
     "h1": "Jobs"
   },
   {
@@ -51,7 +51,7 @@ export const routes = [
   {
     "path": "/specialisms",
     "title": "Our Specialisms | Renvra Group",
-    "description": "Manufacturing, engineering, industrial and automotive recruitment.",
+    "description": "Explore the sectors Renvra Group recruits in.",
     "h1": "Our Specialisms"
   },
   {
@@ -81,7 +81,7 @@ export const routes = [
   {
     "path": "/employers",
     "title": "Employers | Renvra Group",
-    "description": "Why employers choose Renvra Group for specialist manufacturing, engineering, industrial and automotive recruitment.",
+    "description": "Why employers choose Renvra Group for specialist recruitment.",
     "h1": "Why employers choose Renvra Group"
   },
   {
